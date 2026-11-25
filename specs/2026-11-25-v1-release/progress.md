@@ -280,3 +280,54 @@ none (no repository change)
 - **Phase verify:** `git status --porcelain` -> pass (only `plan.md` and `progress.md`, the orchestrator's log)
 - **Commit proposal:** one commit, the spec log.
 - **Open issues:** PR 1 (Phases 1 to 3) is ready for review and merge; Phases 4 and 5 wait for the store URLs.
+
+## 2026-11-25 - Runbook step 5: Firefox checklist on the 1.0.0 draft package
+
+- **Status:** done (agent rows by the orchestrator with the `firefox` MCP tools; owner rows by the owner)
+- **Changed:** nothing in the repository; step 15 copies the block below into `docs/manual-firefox-checklist.md`.
+- **How:** the draft asset was downloaded with `gh api` and checked with `sha256sum -c` against the draft's
+  SHA256SUMS. Native `confirm()` dialogs are auto-dismissed by WebDriver, so the OK path was driven with a
+  one-call `confirm` stub; file upload is not supported on `moz-extension://` pages, so the exported backup's
+  bytes were attached to the file input with a `DataTransfer`. No "Check now" was clicked by the agent; nothing
+  reached the sede.
+
+### Result block for the checklist
+
+Package: `naciocheck-1.0.0-firefox.zip` from the draft release `v1.0.0` (built from `ea04bdc`), sha256
+`54402e0aa821274fc8453064fc7459e7074378c68a41034997cc2ef52a8cd9c0`, matching the draft's SHA256SUMS and the
+local rehearsal. Loaded as a temporary add-on with the `firefox` tool `install_extension` in Firefox desktop
+162.0 on Windows, started with `firefox-agent --system`. Browser language English, so the English UI strings
+were checked; Spanish was checked through the language switch (row 12). Fake identities only.
+
+| #   | Result (agent)                                                                                                                                                                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | PASS: onboarding opened by itself on install, with every listed part                                                                                                                                                                                         |
+| 2   | PASS: save message under the button, "Just added" card, second card moves the mark; preset message under the presets                                                                                                                                         |
+| 3   | PASS: valid add appears at once as last card; empty label, invalid NIE, missing, impossible and future date refused                                                                                                                                          |
+| 4   | PASS: prefilled edit, rename on card and History ("Edited on …"), history kept, Cancel restores; encrypted fields locked until **Show the data**, saving keeps them encrypted                                                                                |
+| 5   | PASS: confirm text shown; card, application and history removed (native dialog answered by a script stub)                                                                                                                                                    |
+| 6   | PASS: short passphrase refused; "Data encrypted…"; new application stored encrypted; wrong passphrase saves nothing; remove with wrong passphrase "Could not decrypt it…", with the right one back to plain; storage check `encrypted` for every application |
+| 7   | PASS (owner, real sede and captcha)                                                                                                                                                                                                                          |
+| 8   | PASS (owner, real check, native notification, toolbar badge)                                                                                                                                                                                                 |
+| 9   | PASS: reminder saved, alarm scheduled for 23:40 fired and moved to the next week; the notification appeared (seen by the owner); turning **Notify me** off not run                                                                                           |
+| 10  | PASS for content (380 px, one-line dates, per-card **Check now**, **Check all** with 3 applications, links on their own row); the real toolbar popup PASS (owner)                                                                                            |
+| 11  | PASS: 41 source links all `rel="noreferrer noopener"`; "Observed on real files, not official" labels not linked; informational disclaimer visible                                                                                                            |
+| 12  | PASS: es and en switch options, popup and guide (`lang`, `dir=ltr`); raw status unchanged; browser default restores English; the result page line "As the site printed it:" not observed (needs a check)                                                     |
+| 13  | PASS: seven 20 px boxes on one row, 44 px labels, full-name tooltips, aligned with the field edge (928 px)                                                                                                                                                   |
+| 14  | PASS (owner)                                                                                                                                                                                                                                                 |
+| 15  | PASS (owner, failed check, Turnstile and the inbox)                                                                                                                                                                                                          |
+| 16  | PASS on desktop: save, change and clear the filing date; numbered preview with attribution; Copy puts the exact text on the clipboard; refused copy selects the whole preview with the manual-copy hint. Android: PASS (owner)                               |
+| 17  | After release                                                                                                                                                                                                                                                |
+
+Audit retest (agent): Delete cancel preserves and confirm removes (PASS); disable cancel changes nothing, Lock
+now says "Session locked." (PASS; the next check asking to unlock goes with row 7); export writes a real
+`naciocheck-backup.json` without plain identities, the same bytes import back with merge, a cancelled merge
+changes nothing, a plain backup is refused while encrypted, and the list redraws after import (PASS); alerts
+with two outstanding changes and the full-form retest PASS (owner, real checks).
+
+Result: rows 1–16 and the Audit Retest pass on Firefox desktop (agent and owner) and Firefox for Android
+(owner), including the real sede check; row 17 after release.
+
+Findings (Low, not blocking): an earlier success message stays visible next to a later error in the add form
+and the backup section; the plain-import refusal shows a literal "Error: " prefix ("Could not import it:
+Error: This backup contains unencrypted identities…").
