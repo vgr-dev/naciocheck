@@ -354,3 +354,63 @@ Error: This backup contains unencrypted identities…").
 - **Phase verify:** `format:check`, `lint`, `typecheck`, `npm test` (1697 passed), `check:site` (15 pages)
   all exit 0; no landing page carries a "coming soon" label; the three changelogs link `releases/tag/v1.0.0`.
 - **Next:** Phase 5 (step 10, site baselines with `npm run test:e2e:update-baselines`; step 11, close-out).
+
+## 2026-11-26 - Step 10: Update the site baselines for the store links
+
+- **Status:** done
+- **Run by:** implement-phase (deepseek-builder, model deepseek/deepseek-flash, kilo session
+  ses_de77e6e61ffesdU30ine32I56d)
+- **Changed:** 12 images, all `e2e/baselines/chrome/site-landing-*` (light and dark × es, en, ca × full1280,
+  full412). The install buttons now read "Install on Chrome" / "Install on Firefox" and link the store URLs;
+  the page is 7 px taller, which shifts the content below the hero. No extension-page image and no other
+  site image changed (the source-code and changelog release links were already captured in step 6).
+- **Verify:** `npm run test:e2e:update-baselines` -> pass (152 regenerated, Chrome for Testing 158.0.8127.88,
+  `outside it 0`); `git status --porcelain e2e/baselines` -> only the 12 `site-landing-*` images;
+  `npm run test:e2e` -> first attempt failed on a transient DNS error (`getaddrinfo EAI_AGAIN
+googlechromelabs.github.io`) in one worker, the retry passed (6/6 spec files, no visual mismatch, every
+  guard line `outside it 0`).
+- **For `/review-ui`:** the 12 `site-landing-*` images above.
+- **Commit:** uncommitted, proposed "test: update site landing baselines for the store links"
+- **Proposed commit (builder):**
+
+```
+test: update site landing baselines for the store links
+```
+
+## 2026-11-26 - Step 11: Close the spec and list the owner's post-release checks
+
+- **Status:** done
+- **Run by:** implement-phase (deepseek-builder, model deepseek/deepseek-flash, kilo session
+  ses_de77e6e6bffeuV09Nv1At4ZGT6)
+- **Changed:** `spec.md` frontmatter: `status: done`, `status-date: 2026-11-26`. The audit's "Landing site"
+  row is unchanged: the owner has given no decision on it.
+- **Verify:** `head -5 specs/2026-11-25-v1-release/spec.md` -> `done`, 2026-11-26;
+  `npx prettier --check specs/2026-11-25-v1-release/spec.md` -> pass.
+- **Owner's post-release checks (none done):**
+  - Wait for the AMO listing to be approved; open `https://addons.mozilla.org/firefox/addon/naciocheck/`
+    and confirm it resolves without a locale segment. Merge PR 2 only then.
+  - `npm run deploy:site` after the merge.
+  - "Landing site" and "Landing polish" checks from `docs/pre-release-audit-2026-11-18.md`: Catalan wording;
+    Chrome and Firefox rendering, including `docs/manual-firefox-checklist.md` row 17; the theme switcher in
+    Firefox and Safari; high contrast; screen reader; Turnstile on the feedback page; the axe colour-contrast
+    look.
+- **Commit:** uncommitted, proposed "docs: close the v1.0.0 release spec"
+- **Proposed commit (builder):**
+
+```
+docs(v1-release): close the v1.0.0 release spec as done
+```
+
+## 2026-11-26 - Phase 5: Post-release baselines and close-out
+
+- **Status:** done
+- **Steps:** 10 done; 11 done
+- **File check:** pass (12 `site-landing-*` images for step 10; `spec.md` for step 11; `plan.md` and
+  `progress.md` by the orchestrator)
+- **Phase verify:** `npm run format:check && npm run lint && npm run typecheck && npm test && npm run check:site && npm run test:e2e`
+  -> pass (1697 unit tests; site check 15 pages; e2e 6/6 spec files, 170 tests, no visual mismatch, six
+  guard lines `outside it 0`)
+- **Commit proposal:** "test: update site landing baselines for the store links"; "docs: close the v1.0.0
+  release spec"
+- **Open issues:** hold the merge and `deploy:site` until AMO approves the listing; run `/review-ui` on the
+  12 landing images.

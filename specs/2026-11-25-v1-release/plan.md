@@ -32,14 +32,14 @@ Spec: `spec.md`
 
 **Phase 4: Post-release site and README (second PR, blocked until the owner says go)**
 
-- [x] 8. Set the store URLs in the site config
-- [x] 9. Point the README and SECURITY.md at the released 1.0.0
-- [x] 15. Record the 1.0.0 Firefox checklist run
+- [x] 8. Set the store URLs in the site config (f6078bf)
+- [x] 9. Point the README and SECURITY.md at the released 1.0.0 (b273bcb)
+- [x] 15. Record the 1.0.0 Firefox checklist run (de6cf89)
 
 **Phase 5: Post-release baselines and close-out**
 
-- [ ] 10. Update the site baselines for the store links
-- [ ] 11. Close the spec and list the owner's post-release checks
+- [x] 10. Update the site baselines for the store links uncommitted
+- [x] 11. Close the spec and list the owner's post-release checks uncommitted
 
 ## Fixed names (all steps use these)
 
