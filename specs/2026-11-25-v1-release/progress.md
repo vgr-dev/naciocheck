@@ -331,3 +331,26 @@ Result: rows 1–16 and the Audit Retest pass on Firefox desktop (agent and owne
 Findings (Low, not blocking): an earlier success message stays visible next to a later error in the add form
 and the backup section; the plain-import refusal shows a literal "Error: " prefix ("Could not import it:
 Error: This backup contains unencrypted identities…").
+
+## 2026-11-26 - Phase 4: store links, README and the 1.0.0 checklist record (steps 8, 9, 15)
+
+- **Status:** done, on `docs/v1.0.0-store-links`; not committed.
+- **Gate:** the owner reported the Chrome listing live
+  (`https://chromewebstore.google.com/detail/naciocheck/ccbdnldmbdcoojlnoehdlofbkjipndfb`) and the AMO listing
+  still in review with its URL assigned. Owner's decision: set both URLs now and hold the merge and
+  `npm run deploy:site` until AMO approves. The AMO URL uses the form without a locale (Q5):
+  `https://addons.mozilla.org/firefox/addon/naciocheck/`.
+- **Step 8:** `site/_build/config.json` holds both URLs; the "real build inputs" test in
+  `tests/build-site.test.ts` expects them. `npx vitest run tests/build-site.test.ts tests/site-gate.test.ts`:
+  593 passed; prettier and eslint clean.
+- **Step 9:** README badges link the listings (status badge `1.0.0 released`), the top note says 1.0.0 is
+  released in both stores, the "not in the stores yet" warning and the "will be published" wording are gone,
+  the install steps and "For developers" link the listings (reference links `[chrome-store]`,
+  `[firefox-store]` after "Supported browsers"). SECURITY.md drops "The project is pre-release.". Prettier
+  clean; `tests/licence.test.ts` and `tests/brand.test.ts`: 39 passed; the grep finds only the documented
+  build-behaviour line ("Coming soon" in "The website").
+- **Step 15:** `docs/manual-firefox-checklist.md` gains "## 1.0.0 run" (the result block above, verbatim) and
+  "### Sign-off (1.0.0)"; `git diff --numstat`: 52 added, 0 deleted.
+- **Phase verify:** `format:check`, `lint`, `typecheck`, `npm test` (1697 passed), `check:site` (15 pages)
+  all exit 0; no landing page carries a "coming soon" label; the three changelogs link `releases/tag/v1.0.0`.
+- **Next:** Phase 5 (step 10, site baselines with `npm run test:e2e:update-baselines`; step 11, close-out).
