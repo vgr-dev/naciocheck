@@ -280,3 +280,147 @@ none (no repository change)
 - **Phase verify:** `git status --porcelain` -> pass (only `plan.md` and `progress.md`, the orchestrator's log)
 - **Commit proposal:** one commit, the spec log.
 - **Open issues:** PR 1 (Phases 1 to 3) is ready for review and merge; Phases 4 and 5 wait for the store URLs.
+
+## 2026-11-25 - Runbook step 5: Firefox checklist on the 1.0.0 draft package
+
+- **Status:** done (agent rows by the orchestrator with the `firefox` MCP tools; owner rows by the owner)
+- **Changed:** nothing in the repository; step 15 copies the block below into `docs/manual-firefox-checklist.md`.
+- **How:** the draft asset was downloaded with `gh api` and checked with `sha256sum -c` against the draft's
+  SHA256SUMS. Native `confirm()` dialogs are auto-dismissed by WebDriver, so the OK path was driven with a
+  one-call `confirm` stub; file upload is not supported on `moz-extension://` pages, so the exported backup's
+  bytes were attached to the file input with a `DataTransfer`. No "Check now" was clicked by the agent; nothing
+  reached the sede.
+
+### Result block for the checklist
+
+Package: `naciocheck-1.0.0-firefox.zip` from the draft release `v1.0.0` (built from `ea04bdc`), sha256
+`54402e0aa821274fc8453064fc7459e7074378c68a41034997cc2ef52a8cd9c0`, matching the draft's SHA256SUMS and the
+local rehearsal. Loaded as a temporary add-on with the `firefox` tool `install_extension` in Firefox desktop
+162.0 on Windows, started with `firefox-agent --system`. Browser language English, so the English UI strings
+were checked; Spanish was checked through the language switch (row 12). Fake identities only.
+
+| #   | Result (agent)                                                                                                                                                                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | PASS: onboarding opened by itself on install, with every listed part                                                                                                                                                                                         |
+| 2   | PASS: save message under the button, "Just added" card, second card moves the mark; preset message under the presets                                                                                                                                         |
+| 3   | PASS: valid add appears at once as last card; empty label, invalid NIE, missing, impossible and future date refused                                                                                                                                          |
+| 4   | PASS: prefilled edit, rename on card and History ("Edited on …"), history kept, Cancel restores; encrypted fields locked until **Show the data**, saving keeps them encrypted                                                                                |
+| 5   | PASS: confirm text shown; card, application and history removed (native dialog answered by a script stub)                                                                                                                                                    |
+| 6   | PASS: short passphrase refused; "Data encrypted…"; new application stored encrypted; wrong passphrase saves nothing; remove with wrong passphrase "Could not decrypt it…", with the right one back to plain; storage check `encrypted` for every application |
+| 7   | PASS (owner, real sede and captcha)                                                                                                                                                                                                                          |
+| 8   | PASS (owner, real check, native notification, toolbar badge)                                                                                                                                                                                                 |
+| 9   | PASS: reminder saved, alarm scheduled for 23:40 fired and moved to the next week; the notification appeared (seen by the owner); turning **Notify me** off not run                                                                                           |
+| 10  | PASS for content (380 px, one-line dates, per-card **Check now**, **Check all** with 3 applications, links on their own row); the real toolbar popup PASS (owner)                                                                                            |
+| 11  | PASS: 41 source links all `rel="noreferrer noopener"`; "Observed on real files, not official" labels not linked; informational disclaimer visible                                                                                                            |
+| 12  | PASS: es and en switch options, popup and guide (`lang`, `dir=ltr`); raw status unchanged; browser default restores English; the result page line "As the site printed it:" not observed (needs a check)                                                     |
+| 13  | PASS: seven 20 px boxes on one row, 44 px labels, full-name tooltips, aligned with the field edge (928 px)                                                                                                                                                   |
+| 14  | PASS (owner)                                                                                                                                                                                                                                                 |
+| 15  | PASS (owner, failed check, Turnstile and the inbox)                                                                                                                                                                                                          |
+| 16  | PASS on desktop: save, change and clear the filing date; numbered preview with attribution; Copy puts the exact text on the clipboard; refused copy selects the whole preview with the manual-copy hint. Android: PASS (owner)                               |
+| 17  | After release                                                                                                                                                                                                                                                |
+
+Audit retest (agent): Delete cancel preserves and confirm removes (PASS); disable cancel changes nothing, Lock
+now says "Session locked." (PASS; the next check asking to unlock goes with row 7); export writes a real
+`naciocheck-backup.json` without plain identities, the same bytes import back with merge, a cancelled merge
+changes nothing, a plain backup is refused while encrypted, and the list redraws after import (PASS); alerts
+with two outstanding changes and the full-form retest PASS (owner, real checks).
+
+Result: rows 1–16 and the Audit Retest pass on Firefox desktop (agent and owner) and Firefox for Android
+(owner), including the real sede check; row 17 after release.
+
+Findings (Low, not blocking): an earlier success message stays visible next to a later error in the add form
+and the backup section; the plain-import refusal shows a literal "Error: " prefix ("Could not import it:
+Error: This backup contains unencrypted identities…").
+
+## 2026-11-26 - Phase 4: store links, README and the 1.0.0 checklist record (steps 8, 9, 15)
+
+- **Status:** done, on `docs/v1.0.0-store-links`; not committed.
+- **Gate:** the owner reported the Chrome listing live
+  (`https://chromewebstore.google.com/detail/naciocheck/ccbdnldmbdcoojlnoehdlofbkjipndfb`) and the AMO listing
+  still in review with its URL assigned. Owner's decision: set both URLs now and hold the merge and
+  `npm run deploy:site` until AMO approves. The AMO URL uses the form without a locale (Q5):
+  `https://addons.mozilla.org/firefox/addon/naciocheck/`.
+- **Step 8:** `site/_build/config.json` holds both URLs; the "real build inputs" test in
+  `tests/build-site.test.ts` expects them. `npx vitest run tests/build-site.test.ts tests/site-gate.test.ts`:
+  593 passed; prettier and eslint clean.
+- **Step 9:** README badges link the listings (status badge `1.0.0 released`), the top note says 1.0.0 is
+  released in both stores, the "not in the stores yet" warning and the "will be published" wording are gone,
+  the install steps and "For developers" link the listings (reference links `[chrome-store]`,
+  `[firefox-store]` after "Supported browsers"). SECURITY.md drops "The project is pre-release.". Prettier
+  clean; `tests/licence.test.ts` and `tests/brand.test.ts`: 39 passed; the grep finds only the documented
+  build-behaviour line ("Coming soon" in "The website").
+- **Step 15:** `docs/manual-firefox-checklist.md` gains "## 1.0.0 run" (the result block above, verbatim) and
+  "### Sign-off (1.0.0)"; `git diff --numstat`: 52 added, 0 deleted.
+- **Phase verify:** `format:check`, `lint`, `typecheck`, `npm test` (1697 passed), `check:site` (15 pages)
+  all exit 0; no landing page carries a "coming soon" label; the three changelogs link `releases/tag/v1.0.0`.
+- **Next:** Phase 5 (step 10, site baselines with `npm run test:e2e:update-baselines`; step 11, close-out).
+
+## 2026-11-26 - Step 10: Update the site baselines for the store links
+
+- **Status:** done
+- **Run by:** implement-phase (deepseek-builder, model deepseek/deepseek-flash, kilo session
+  ses_de77e6e61ffesdU30ine32I56d)
+- **Changed:** 12 images, all `e2e/baselines/chrome/site-landing-*` (light and dark × es, en, ca × full1280,
+  full412). The install buttons now read "Install on Chrome" / "Install on Firefox" and link the store URLs;
+  the page is 7 px taller, which shifts the content below the hero. No extension-page image and no other
+  site image changed (the source-code and changelog release links were already captured in step 6).
+- **Verify:** `npm run test:e2e:update-baselines` -> pass (152 regenerated, Chrome for Testing 158.0.8127.88,
+  `outside it 0`); `git status --porcelain e2e/baselines` -> only the 12 `site-landing-*` images;
+  `npm run test:e2e` -> first attempt failed on a transient DNS error (`getaddrinfo EAI_AGAIN
+googlechromelabs.github.io`) in one worker, the retry passed (6/6 spec files, no visual mismatch, every
+  guard line `outside it 0`).
+- **For `/review-ui`:** the 12 `site-landing-*` images above.
+- **Commit:** uncommitted, proposed "test: update site landing baselines for the store links"
+- **Proposed commit (builder):**
+
+```
+test: update site landing baselines for the store links
+```
+
+## 2026-11-26 - Step 11: Close the spec and list the owner's post-release checks
+
+- **Status:** done
+- **Run by:** implement-phase (deepseek-builder, model deepseek/deepseek-flash, kilo session
+  ses_de77e6e6bffeuV09Nv1At4ZGT6)
+- **Changed:** `spec.md` frontmatter: `status: done`, `status-date: 2026-11-26`. The audit's "Landing site"
+  row is unchanged: the owner has given no decision on it.
+- **Verify:** `head -5 specs/2026-11-25-v1-release/spec.md` -> `done`, 2026-11-26;
+  `npx prettier --check specs/2026-11-25-v1-release/spec.md` -> pass.
+- **Owner's post-release checks (none done):**
+  - Wait for the AMO listing to be approved; open `https://addons.mozilla.org/firefox/addon/naciocheck/`
+    and confirm it resolves without a locale segment. Merge PR 2 only then.
+  - `npm run deploy:site` after the merge.
+  - "Landing site" and "Landing polish" checks from `docs/pre-release-audit-2026-11-18.md`: Catalan wording;
+    Chrome and Firefox rendering, including `docs/manual-firefox-checklist.md` row 17; the theme switcher in
+    Firefox and Safari; high contrast; screen reader; Turnstile on the feedback page; the axe colour-contrast
+    look.
+- **Commit:** uncommitted, proposed "docs: close the v1.0.0 release spec"
+- **Proposed commit (builder):**
+
+```
+docs(v1-release): close the v1.0.0 release spec as done
+```
+
+## 2026-11-26 - Phase 5: Post-release baselines and close-out
+
+- **Status:** done
+- **Steps:** 10 done; 11 done
+- **File check:** pass (12 `site-landing-*` images for step 10; `spec.md` for step 11; `plan.md` and
+  `progress.md` by the orchestrator)
+- **Phase verify:** `npm run format:check && npm run lint && npm run typecheck && npm test && npm run check:site && npm run test:e2e`
+  -> pass (1697 unit tests; site check 15 pages; e2e 6/6 spec files, 170 tests, no visual mismatch, six
+  guard lines `outside it 0`)
+- **Commit proposal:** "test: update site landing baselines for the store links"; "docs: close the v1.0.0
+  release spec"
+- **Open issues:** hold the merge and `deploy:site` until AMO approves the listing; run `/review-ui` on the
+  12 landing images.
+
+## 2026-11-30 - AMO approval: the merge gate is cleared
+
+- **Status:** done; not committed.
+- **Gate:** the owner reported both listings published. Checked: `https://addons.mozilla.org/firefox/addon/naciocheck/`
+  returns 200 with no locale redirect, and the AMO public API reports the add-on `public` with 1.0.0
+  `public`; the Chrome listing returns 200.
+- **Owner's next steps:** push `docs/v1.0.0-store-links` and open its PR (none exists yet), merge it, then
+  `npm run deploy:site`. The "Landing site" and "Landing polish" checks in
+  `docs/pre-release-audit-2026-11-18.md` and `/review-ui` on the 12 `site-landing-*` images are still open.

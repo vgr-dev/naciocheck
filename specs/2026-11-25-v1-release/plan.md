@@ -32,13 +32,14 @@ Spec: `spec.md`
 
 **Phase 4: Post-release site and README (second PR, blocked until the owner says go)**
 
-- [ ] 8. Set the store URLs in the site config
-- [ ] 9. Point the README and SECURITY.md at the released 1.0.0
+- [x] 8. Set the store URLs in the site config (f6078bf)
+- [x] 9. Point the README and SECURITY.md at the released 1.0.0 (b273bcb)
+- [x] 15. Record the 1.0.0 Firefox checklist run (de6cf89)
 
 **Phase 5: Post-release baselines and close-out**
 
-- [ ] 10. Update the site baselines for the store links
-- [ ] 11. Close the spec and list the owner's post-release checks
+- [x] 10. Update the site baselines for the store links uncommitted
+- [x] 11. Close the spec and list the owner's post-release checks uncommitted
 
 ## Fixed names (all steps use these)
 
@@ -70,7 +71,7 @@ Spec: `spec.md`
   manifest versions); steps 2 to 5 never build, zip or run `check:site`. Phase verify does the rest.
 - `package.json` and `package-lock.json` are touched by step 1 only. `README.md` and `SECURITY.md` by step 5
   (Phase 1) and step 9 (Phase 4) only. `AGENTS.md`, ADR 0007 and the Firefox checklist by step 12 only (step 14 edits `AGENTS.md` in Phase 0, before
-  it). `site/_build/config.json` and `tests/build-site.test.ts` by step 2 (Phase 1) and step 8 (Phase 4) only. `brand/README.md` and `docs/github-settings.md` by step 13 only. `e2e/baselines/` by steps 6 and 10 only, each alone in its phase.
+  it). `site/_build/config.json` and `tests/build-site.test.ts` by step 2 (Phase 1) and step 8 (Phase 4) only. `brand/README.md` and `docs/github-settings.md` by step 13 only. `docs/manual-firefox-checklist.md` by step 12 (Phase 1) and step 15 (Phase 4) only. `e2e/baselines/` by steps 6 and 10 only, each alone in its phase.
 - Builders never write `plan.md` or `progress.md` (`/implement-phase` owns them), and never commit, push, tag,
   dispatch a workflow, publish a release, upload to a store, change repository settings or visibility, or run
   `npm run deploy:site`.
@@ -376,6 +377,25 @@ The spec stays `active` until then.
   format and tests pass, and the grep finds only the documented build behaviour line (`"Coming soon"` in "The
   website").
 - **Out of scope:** Store or site texts; any other README section.
+
+### 15. Record the 1.0.0 Firefox checklist run
+
+Added by the owner on 2026-11-25. Numbered 15 so the other steps keep their numbers; it belongs to Phase 4 and
+runs in parallel with steps 8 and 9.
+
+- **Goal:** `docs/manual-firefox-checklist.md` carries the 1.0.0 result block after the 0.1.0 one, as its
+  closing note asks ("A new release run adds its own result block … saying which rows the agent ran and which
+  the owner did"). The content is the block recorded in `progress.md` under "Runbook step 5: Firefox
+  checklist on the 1.0.0 draft package" (2026-11-25): package and checksum, browser and platform, the
+  per-row results with who ran each row, the Audit Retest, the overall result and the two Low findings. Add
+  a 1.0.0 sign-off table in the same shape as the 0.1.0 one (release version, Firefox version, operating
+  system, date, result, checked by: "Victor Gonzalez (owner rows) and an agent with the `firefox` tools").
+  The 0.1.0 block, its sign-off and the check rows stay unchanged; the Observed column is not rewritten.
+- **Files:** `docs/manual-firefox-checklist.md`
+- **Verify:** `npx prettier --check docs/manual-firefox-checklist.md && grep -n '1.0.0' docs/manual-firefox-checklist.md && git diff --numstat docs/manual-firefox-checklist.md`;
+  format passes, the 1.0.0 block and sign-off are present, and the diff only adds lines (0 deleted).
+- **Out of scope:** Fixing the two Low findings (a separate `fix/` pull request per ADR 0008); changing the
+  checks or the 0.1.0 record; personal data of any kind.
 
 ## Phase 5: Post-release baselines and close-out
 

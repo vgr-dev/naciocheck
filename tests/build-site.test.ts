@@ -621,8 +621,9 @@ describe('the real build inputs', () => {
     const real = join(import.meta.dirname, '..', 'site');
     const config = await loadConfig(real);
     expect(config).toEqual({
-      chromeStoreUrl: null,
-      firefoxStoreUrl: null,
+      chromeStoreUrl:
+        'https://chromewebstore.google.com/detail/naciocheck/ccbdnldmbdcoojlnoehdlofbkjipndfb',
+      firefoxStoreUrl: 'https://addons.mozilla.org/firefox/addon/naciocheck/',
       repositoryPublic: true,
     });
     const outDir = mkdtempSync(join(tmpdir(), 'naciocheck-real-build-'));

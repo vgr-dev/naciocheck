@@ -1,7 +1,7 @@
 ---
-status: active # draft | active | done | abandoned
+status: done # draft | active | done | abandoned
 created: 2026-11-25
-status-date: 2026-11-25
+status-date: 2026-11-26
 ---
 
 # Prepare the v1.0.0 release

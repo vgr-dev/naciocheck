@@ -7,9 +7,9 @@
 
 <p align="center">
   <a href="https://github.com/vgr-dev/naciocheck/actions/workflows/ci.yml"><img src="https://github.com/vgr-dev/naciocheck/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/status-pre--release-orange" alt="Status: pre-release">
-  <img src="https://img.shields.io/badge/Chrome-coming%20soon-lightgrey?logo=googlechrome&logoColor=white" alt="Chrome Web Store: coming soon">
-  <img src="https://img.shields.io/badge/Firefox-coming%20soon-lightgrey?logo=firefoxbrowser&logoColor=white" alt="Firefox Add-ons: coming soon">
+  <img src="https://img.shields.io/badge/status-1.0.0%20released-brightgreen" alt="Status: 1.0.0 released">
+  <a href="https://chromewebstore.google.com/detail/naciocheck/ccbdnldmbdcoojlnoehdlofbkjipndfb"><img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?logo=googlechrome&logoColor=white" alt="Chrome Web Store"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/naciocheck/"><img src="https://img.shields.io/badge/Firefox-Add--ons-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox Add-ons"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue" alt="Licence: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="Telemetry: none">
 </p>
@@ -32,7 +32,8 @@ Justicia or any Spanish administration. The official resolution of an applicatio
 are an unofficial reading, with their sources, and are labelled as such.
 
 > [!NOTE]
-> **Status: pre-release.** Version 1.0.0 is being prepared for the stores and is not published yet. See [Install](#install).
+> **Version 1.0.0 is released** on the [Chrome Web Store][chrome-store] and on [Firefox Add-ons][firefox-store].
+> See [Install](#install).
 
 ## What it does
 
@@ -90,14 +91,13 @@ cannot be recovered.**
 You do not need to download anything from this page, and you never need the files on it.
 
 > [!IMPORTANT]
-> NacioCheck is **not in the stores yet**. Until it is, there is nothing to install for everyday use: please check
-> back here or on [the website](https://naciocheck.vgr.cat/en/), where the install buttons will appear. Do not
+> Install NacioCheck only from the [Chrome Web Store][chrome-store] or [Firefox Add-ons][firefox-store]. Do not
 > install a copy from anywhere else, and never give your NIE to a site or app that claims to be NacioCheck.
 
-Once it is published, installing takes about a minute:
+Installing takes about a minute:
 
-1. On a computer, open **Chrome** or **Firefox** and follow the store link (it will be at the top of this page and
-   on the website).
+1. On a computer, open **Chrome** or **Firefox** and follow the store link: the [Chrome Web Store][chrome-store]
+   or [Firefox Add-ons][firefox-store] (also at the top of this page and on [the website](https://naciocheck.vgr.cat/en/)).
 2. Click **Add to Chrome** or **Add to Firefox**, then confirm.
 3. Click the puzzle-piece icon next to the address bar and pin **NacioCheck**, so its icon stays visible.
 4. A welcome page opens. Type your NIE and date of birth once, and choose the days and time for your reminder.
@@ -108,13 +108,15 @@ Your details stay in your browser. To remove NacioCheck, right-click its icon an
 
 ### For developers
 
-NacioCheck will be published on the **Chrome Web Store** and on **addons.mozilla.org** (Firefox desktop), and
-only there: the store versions are the supported way to install it. Store links will be
-added here when the listings are live. Until then, [build it from source](#build-from-source) and load it as a
+NacioCheck is published on the [**Chrome Web Store**][chrome-store] and on [**addons.mozilla.org**][firefox-store]
+(Firefox desktop), and only there: the store versions are the supported way to install it. To work on it, [build it from source](#build-from-source) and load it as a
 development build. The files attached to a GitHub Release are for verifying a build, not for installing it
 ([see below](#continuous-integration-and-releases)).
 
 Supported browsers: Chrome (Manifest V3), Firefox 128 or newer on desktop, and Firefox for Android.
+
+[chrome-store]: https://chromewebstore.google.com/detail/naciocheck/ccbdnldmbdcoojlnoehdlofbkjipndfb
+[firefox-store]: https://addons.mozilla.org/firefox/addon/naciocheck/
 
 ## Build from source
 
