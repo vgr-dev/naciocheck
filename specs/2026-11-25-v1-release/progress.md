@@ -414,3 +414,13 @@ docs(v1-release): close the v1.0.0 release spec as done
   release spec"
 - **Open issues:** hold the merge and `deploy:site` until AMO approves the listing; run `/review-ui` on the
   12 landing images.
+
+## 2026-11-30 - AMO approval: the merge gate is cleared
+
+- **Status:** done; not committed.
+- **Gate:** the owner reported both listings published. Checked: `https://addons.mozilla.org/firefox/addon/naciocheck/`
+  returns 200 with no locale redirect, and the AMO public API reports the add-on `public` with 1.0.0
+  `public`; the Chrome listing returns 200.
+- **Owner's next steps:** push `docs/v1.0.0-store-links` and open its PR (none exists yet), merge it, then
+  `npm run deploy:site`. The "Landing site" and "Landing polish" checks in
+  `docs/pre-release-audit-2026-11-18.md` and `/review-ui` on the 12 `site-landing-*` images are still open.
